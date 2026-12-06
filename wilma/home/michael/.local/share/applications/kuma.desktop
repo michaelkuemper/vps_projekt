@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Uptime Kuma
+Comment=SSH-Tunnel zum VPS oeffnen und Kuma im Browser zeigen
+Exec=/home/michael/.local/bin/kuma-oeffnen
+Icon=utilities-system-monitor
+Terminal=true
+Categories=Network;
