@@ -1,0 +1,10 @@
+# PSA-Zentrale: naechtlicher sauberer DB-Abzug fuer Backrest
+# (daten/sicherungen/psa_archiv_nacht.sqlite). Backrest sichert danach um 03:00.
+# Eingerichtet am 07.12.2026.
+
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+MAILTO=""
+
+45 2 * * * psa /usr/local/bin/psa-db-abzug 2>&1 | /usr/bin/logger -t psa-db-abzug
+

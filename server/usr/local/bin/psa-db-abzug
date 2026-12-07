@@ -1,0 +1,11 @@
+#!/bin/sh
+# Naechtlicher sauberer Abzug der PSA-Datenbank fuer Backrest.
+# Laeuft per Cron als Benutzer psa. Ergebnis: daten/sicherungen/psa_archiv_nacht.sqlite
+set -eu
+DB=/var/www/psa/app/psa/daten/psa_archiv.sqlite
+ZIEL=/var/www/psa/app/psa/daten/sicherungen/psa_archiv_nacht.sqlite
+TMP="$ZIEL.neu"
+rm -f "$TMP"
+php -r '$db = new PDO("sqlite:" . $argv[1]); $db->exec("VACUUM INTO " . $db->quote($argv[2]));' "$DB" "$TMP"
+mv "$TMP" "$ZIEL"
+echo "Abzug ok: $(stat -c %s "$ZIEL") Bytes"
