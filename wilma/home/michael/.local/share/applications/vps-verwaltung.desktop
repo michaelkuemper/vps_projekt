@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=VPS-Verwaltung
+Comment=SSH-Sammeltunnel zum VPS oeffnen und alle Verwaltungsoberflaechen in einem eigenen Chrome-Fenster zeigen
+Exec=/home/michael/.local/bin/vps-verwaltung
+Icon=network-server
+Terminal=true
+Categories=Network;System;
