@@ -19,3 +19,4 @@ services:
       - /var/www/psa:/quellen/psa:ro
       - /srv/docker/uptime-kuma/data:/quellen/uptime-kuma:ro
       - /etc:/quellen/etc:ro
+      - /srv/docker/paperless:/quellen/paperless:ro

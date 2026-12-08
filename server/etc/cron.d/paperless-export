@@ -1,0 +1,4 @@
+# Paperless: kompletter Export vor der Backrest-Sicherung nach Google Drive (03:30)
+SHELL=/bin/sh
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+30 2 * * * root docker compose -f /srv/docker/paperless/compose.yaml exec -T webserver document_exporter /usr/src/paperless/export --delete --no-progress-bar 2>&1 | logger -t paperless-export
